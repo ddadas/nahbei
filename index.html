@@ -545,11 +545,18 @@ function addVoiceNote(){
   var btn=wrap.querySelector('.play');
   var tog=wrap.querySelector('.tr-toggle');
   var trt=wrap.querySelector('.tr-text');
+  function setPlaying(p){btn.textContent=p?'❚❚':'▶';}
   btn.onclick=function(){
-    if(audio.paused){audio.play();btn.textContent='❚❚';}
-    else{audio.pause();btn.textContent='▶';}
+    if(audio.paused){
+      var pr=audio.play();
+      if(pr&&pr.catch){pr.catch(function(){setPlaying(false);});}
+      setPlaying(true);
+    } else {audio.pause();setPlaying(false);}
   };
-  audio.onended=function(){btn.textContent='▶';};
+  audio.addEventListener('ended',function(){setPlaying(false);});
+  audio.addEventListener('timeupdate',function(){
+    if(audio.duration&&audio.currentTime>=audio.duration-0.05){setPlaying(false);}
+  });
   tog.onclick=function(){
     var show=trt.style.display==='none';
     trt.style.display=show?'inline':'none';
