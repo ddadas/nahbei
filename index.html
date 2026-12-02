@@ -347,7 +347,7 @@ footer{border-top:1px solid var(--line);padding:40px 0 24px;background:var(--pap
       </div>
       <aside class="memory" aria-label="Was er sich merkt">
         <h3>Was er sich merkt</h3>
-        <p class="sub">Alles, was Jonas in diesem Gespräch über dich erfährt — sichtbar für dich.</p>
+        <p class="sub" id="memorySub">Alles, was Jonas in diesem Gespräch über dich erfährt — sichtbar für dich.</p>
         <ul id="memoryList"><li class="empty">Noch nichts — schreib ihm, und er merkt es sich.</li></ul>
         <p class="note">Bei Nahbei siehst du jederzeit, was er sich merkt — und kannst es
           korrigieren oder löschen lassen. Vergessen war gestern.</p>
@@ -492,8 +492,10 @@ function setDemoChar(id){
   var av=document.getElementById('demoAvatar');
   var pk=document.querySelector('#charPicker [data-char="'+id+'"] img');
   if(av&&pk) av.src=pk.src;
+  if(av) av.alt=c.full;
   var nm=document.getElementById('demoName'); if(nm) nm.textContent=c.full;
   var rl=document.getElementById('demoRole'); if(rl) rl.textContent=c.role;
+  var ms=document.getElementById('memorySub'); if(ms) ms.textContent='Alles, was '+c.name+' in diesem Gespräch über dich erfährt — sichtbar für dich.';
   input.placeholder='Schreib '+c.name+' …';
   var btns=document.querySelectorAll('#charPicker .char-pick');
   btns.forEach(function(b){b.classList.toggle('active',b.getAttribute('data-char')===id);});
@@ -771,7 +773,7 @@ if('IntersectionObserver' in window){
       +'<li>Sprachnachricht mit seiner Stimme — er schreibt dir zuerst.</li>'
       +'<li>Danach entscheidest du: nächstes Kapitel einzeln oder alle Kapitel mit dem Nahbei Pass.</li>'
       +'</ul>'
-      +'<div class="hero-ctas"><a class="btn" href="#demo" onclick="setDemoChar(\''+best+'\')">Chatte gratis mit '+r.name.split(' ')[0]+'.</a></div>'
+      +'<div class="hero-ctas"><a class="btn" href="#demo" onclick="setDemoChar(\''+best+'\')">Chatte gratis mit '+r.name.split(' ')[0].replace(/,$/,'')+'.</a></div>'
       +'<button class="quiz-back" type="button" id="quizAgain" style="display:inline">Nochmal spielen</button>';
     document.getElementById('quizAgain').onclick=function(){
       i=0;scores={jonas:0,leo:0,elias:0,noah:0};picks=[];tie=null;
