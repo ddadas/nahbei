@@ -680,7 +680,7 @@ function handleUser(raw){
       jonasSay(n+', '+state.drink+', und heute war „'+state.highlight+'“ schön. Wenn du morgen wiederkommst, frage ich dich, ob es wieder so war.',function(){
         if(CHARS[state.char].voice){addVoiceNote();}
         setTimeout(function(){
-          jonasSay('Ich würde dir gern mehr erzählen — aber das gehört in Kapitel 2. In Kapitel 1 geht es nach 15 Nachrichten weiter — du wählst deinen Pass, und ich warte auf dich.',function(){
+          jonasSay('Ich würde dir so gern mehr erzählen — aber hier endet unsere kleine Kostprobe. Danke, dass du vorbeigeschaut hast — ich hoffe, wir plaudern bald richtig miteinander.',function(){
             state.step=5;
           });
         },1200);
@@ -688,10 +688,11 @@ function handleUser(raw){
     });
   } else if(state.step===5){
     state.extra++;
+    if(/versteh|kapitel|pass|was meinst|was soll|hä|\?/i.test(text)){jonasSay('Vergiss die Begriffe — das hier ist nur eine kurze Kostprobe. Du chattest mit mir, ich merke mir, was du sagst, und mehr musst du nicht wissen.');return;}
     var fallbacks=[
       'Erzähl mir mehr — ich höre dir gern zu.',
-      'Das merke ich mir auch. Du bist übrigens gut darin, Geschichten zu erzählen.',
-      'Ich muss jetzt leider los — aber in Kapitel 2 erzähle ich dir mehr. Bis gleich!'
+      'Ich höre dir gern zu. Erzähl mir mehr von dir.',
+      'Ich muss jetzt leider los — aber es war schön, mit dir zu plaudern. Bis gleich!'
     ];
     var msg=fallbacks[Math.min(state.extra-1,fallbacks.length-1)];
     jonasSay(msg);
